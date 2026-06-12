@@ -1,0 +1,12 @@
+# MarginTrend Proje Kurallari
+
+## Genel Kurallar
+- Abstraction'i abartma, basit tut
+- Gereksiz interface veya servis katmani ekleme
+- Direkt kullanilabilecek bir sey icin ekstra soyutlama yapma
+- KISS (Keep It Simple, Stupid) prensibini uygula
+
+## Kod Stili
+- Dictionary islemlerinde TryGetValue yerine GetValueOrDefault() kullan
+- Turkce comment yaz
+- Comment'lerde emoji kullanma

@@ -1,0 +1,18 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/MarginTrend.Host/MarginTrend.Host.csproj" />
+    <Project Path="src/MarginTrend.Infrastructure/MarginTrend.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/MarginTrend.UI/">
+    <Project Path="src/MarginTrend.UI/margintrend.ui.client/margintrend.ui.client.esproj">
+      <Platform Project="AnyCPU" />
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+</Solution>

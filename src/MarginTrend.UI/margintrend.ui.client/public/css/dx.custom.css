@@ -1,0 +1,217 @@
+:root {
+  --dx-color-main-bg-darker: color-mix( in srgb, var(--dx-color-main-bg) 98%, black );
+  --dx-color-main-bg-darker-60: color-mix( in srgb, var(--dx-color-main-bg) 60%, black );
+  --dx-color-main-bg-lighter: color-mix( in srgb, var(--dx-color-main-bg) 90%, white );
+  --dx-color-main-bg-lighter-50: color-mix( in srgb, var(--dx-color-main-bg) 50%, white );
+  --dx-color-main-bg-lighter-85: color-mix( in srgb, var(--dx-color-main-bg) 85%, white );
+  
+
+}
+
+
+
+.dx-lookupeditor-container {
+    display: flex;
+    min-height: 27px;
+    height: max-content;
+    align-items: center;
+    border: 1px solid var(--color-1);
+    border-radius: 4px;
+    width: 100%;
+    padding-right: 4px;;
+    /*margin-top: 7.5px;*/
+}
+
+
+
+.dx-lookupeditor-container .dx-lookupeditor-content {
+        width: 100%;
+        height: 32px;
+        line-height: 32px;
+        padding: 0 17px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 12px;
+        color: var(--color-1);
+    }
+
+    
+
+/* Placeholder görünümü - dxTextBox ile benzer tonda */
+.dxLookupEditor.dx-lookup-empty .dx-lookupeditor-container .dx-lookupeditor-content {
+        
+        color: #909ec0;
+}
+
+/* Değer girildiğinde normal metin rengi */
+.dxLookupEditor:not(.dx-lookup-empty) .dx-lookupeditor-container .dx-lookupeditor-content {
+        color: var(--color-1);
+}
+
+
+.dx-lookupeditor-container .dx-button-content {
+        padding: 0px !important;
+        margin: 0px;
+        display: flex;
+}
+
+.dx-invalid.dxLookupEditor.dx-editor-filled .dx-texteditor-label .dx-label-after, .dx-invalid.dxLookupEditor.dx-editor-filled .dx-texteditor-label .dx-label-before {
+    min-width: 30px;
+}
+
+.dx-editor-filled.dxLookupEditor {
+    background-color: rgb(243 245 248)
+}
+
+
+.dxLookupEditor {
+    border-radius: 6px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+
+    .dxLookupEditor .dx-texteditor-label {
+        top: -7px !important;
+    }
+
+
+
+
+
+
+.dx-datagrid-search-panel {
+  background-color: white;
+}
+
+.dx-datagrid-headers {
+  padding-top: 40px;
+}
+
+.dx-datagrid .dx-toolbar .dx-texteditor.dx-editor-filled {
+  background: transparent
+}
+
+
+.dx-popup-content {
+  padding: 0px 10px;
+}
+
+
+
+
+.dx-popover-wrapper.dx-position-right .dx-popover-arrow::after {
+  top: 0;
+  right: 0;
+  transform-origin: top right;
+  background: white;
+  box-shadow: -1px -1px 3px 0px #00000036;
+}
+
+
+
+.dx-datagrid-header-panel {
+  border-bottom: var(--border-color) 1px solid;
+  padding: 8px 0;
+}
+
+
+
+
+.dx-checkbox-icon {
+  border-color:  rgba(204,204,204,1)
+}
+
+.dx-checkbox.dx-state-hover .dx-checkbox-icon {
+  border-color: rgba(204,204,204,1)
+}
+
+
+
+.dx-ra {
+  border-color: rgba(204,204,204,1)
+}
+
+
+
+.dx-checkbox.dx-state-hover .dx-checkbox-icon {
+  border-color: rgba(204,204,204,1)
+}
+
+
+
+
+.dx-toast-content {
+  width: auto !important; /* veya belirli bir px değeri */
+  max-width: 500px !important; /* Örnek sınırlama */
+}
+
+
+.dx-datagrid * {
+  border-color: transparent !important;
+}
+
+
+.dx-datagrid .dx-datagrid-headers::before {
+  border-bottom: transparent !important;
+}
+
+
+.dx-datagrid-header-panel {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.dx-form-group-with-caption > .dx-form-group-content {
+  border-top: transparent !important;
+}
+
+
+.dx-chat {
+  
+  border: none;
+  
+}
+
+.dx-texteditor.dx-editor-outlined.dx-state-active, .dx-texteditor.dx-editor-outlined.dx-state-focused, .dx-texteditor.dx-editor-outlined.dx-state-hover {
+  border-color: transparent;
+}
+
+.dx-chat-textarea.dx-textarea.dx-texteditor {
+  border-radius: 0px;
+}
+
+.dx-texteditor.dx-editor-outlined {
+
+  border: none;
+
+
+}
+
+
+.dx-chat-messagebox .dx-texteditor.dx-editor-outlined::before {
+  border: none;
+}
+
+.px-form-label-dropdown-root {
+  width: 100%;
+}
+
+.px-form-label-dropdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.px-form-label-dropdown-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.px-form-label-dropdown-dd {
+  flex-shrink: 0;
+}
+

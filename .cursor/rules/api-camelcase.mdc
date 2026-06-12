@@ -1,0 +1,34 @@
+---
+description: Servis/API cevaplarinda property isimleri camelCase gelir
+globs: **/*.{vue,js,ts}
+alwaysApply: true
+---
+
+# API / Servis Yanitlari camelCase
+
+Bu projede servislerden (API response) gelen kolon/property isimleri **camelCase** gelir.
+
+## Kural
+
+- Grid `data-field`, `key-expr` ve satir verisi (row.data) erisiminde API'nin dondurdugu isimleri kullan; bu projede bunlar camelCase'dir.
+- Ornek: `processId`, `testId`, `paramName`, `value`, `userId`, `chatId`, `username`, `firstName`, `lastName`, `isActive`
+
+## Ornekler
+
+### DataGrid kolonlari (Ayarlar / servis verisi)
+```vue
+<DxColumn data-field="processId" caption="Process Id" />
+<DxColumn data-field="userId" caption="User Id" />
+<PxDataGrid key-expr="userId" />
+```
+
+### Satir verisi erisimi
+```javascript
+row.processId
+row.data.paramName
+e.row.data.isActive
+```
+
+### Servis cevabi ile calisirken
+- Test parametreleri, Telegram kullanicilari vb. ayarlar sayfasi API'leri camelCase dondurur.
+- Bu verileri kullanan grid ve handler'larda camelCase property isimleri kullan.

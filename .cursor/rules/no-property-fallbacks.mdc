@@ -1,0 +1,63 @@
+---
+description: Property fallback kullanma - backend'den gelen property isimlerini direkt kullan
+globs: **/*.{vue,js,ts}
+alwaysApply: true
+---
+
+# Property Fallback Kullanma Kurali
+
+**ASLA** property fallback kullanma. Backend'den gelen property isimlerini direkt kullan.
+
+## Yapma
+
+```javascript
+// YANLIS
+const id = item.Id || item.id
+const name = data.Name || data.name
+e.data.Id || e.data.id
+```
+
+## Yap
+
+```javascript
+// DOGRU
+const id = item.Id
+const name = data.Name
+e.data.Id
+```
+
+## Neden
+
+- Backend C# kullanıyor ve PascalCase property isimleri döndürüyor (`Id`, `Name`, `FolderPath` vb.)
+- Fallback kullanmak tutarsızlığa ve hatalara yol açar
+- Backend'in döndürdüğü property ismini direkt kullan
+- Eğer property yoksa, backend'i düzelt veya null check yap
+
+## Ornekler
+
+### DataGrid key-expr
+```vue
+<!-- YANLIS -->
+<PxDataGrid key-expr="id" />
+
+<!-- DOGRU -->
+<PxDataGrid key-expr="Id" />
+```
+
+### Event handler'larda
+```javascript
+// YANLIS
+@row-removing="(e) => deleteItem(e.data.Id || e.data.id)"
+
+// DOGRU
+@row-removing="(e) => deleteItem(e.data.Id)"
+```
+
+### Object property erişimi
+```javascript
+// YANLIS
+const folderId = folder.Id || folder.id
+
+// DOGRU
+const folderId = folder.Id
+```

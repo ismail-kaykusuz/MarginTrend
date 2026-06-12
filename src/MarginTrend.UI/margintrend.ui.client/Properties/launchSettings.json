@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Run Dev": {
+      "commandName": "Executable",
+      "executablePath": "npm",
+      "commandLineArgs": "run dev",
+      "workingDirectory": ".",
+      "launchBrowser": false
+    }
+  }
+}

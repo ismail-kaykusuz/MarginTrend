@@ -1,0 +1,40 @@
+---
+description: id alani/kolonu her zaman camelCase "id" kullanilir
+globs: **/*.{vue,js,ts,cs}
+alwaysApply: true
+---
+
+# id Alanı: camelCase Kullanımı
+
+Bu projede **id** alanı (primary key, kolon adı, satır kimliği) her zaman **camelCase `id`** yazılır. PascalCase `Id` kullanma.
+
+## Frontend (vue, js, ts)
+
+- Grid/key: `keyExpr: 'id'`
+- Satır verisi: `row.id`, `e.data.id`, `rowData?.id`
+- Yeni satır: `e.data.id = crypto.randomUUID()` (veya benzeri)
+
+## Backend (C#)
+
+- JSON'da camelCase dönsün diye model property'de `[JsonPropertyName("id")]` kullan:
+  ```csharp
+  [JsonPropertyName("id")]
+  public string Id { get; set; }
+  ```
+- API query/route parametresi: `testId`, `collectorId` (alan adı id değilse olduğu gibi).
+
+## Örnekler
+
+```javascript
+// DOGRU
+keyExpr: 'id'
+const testId = rowData?.id
+e.data.id = crypto.randomUUID()
+```
+
+```javascript
+// YANLIS
+keyExpr: 'Id'
+const testId = rowData?.Id
+e.data.Id = ...
+```

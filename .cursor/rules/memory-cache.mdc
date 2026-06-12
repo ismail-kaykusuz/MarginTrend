@@ -1,0 +1,24 @@
+---
+description: Cache benzeri state icin IMemoryCache ve GetOrCreate/GetOrCreateAsync kullan
+globs: **/*.cs
+alwaysApply: false
+---
+
+# Cache ve son deger tutma
+
+Cache benzeri veya "son yayinlanan deger" gibi state tutarken `ConcurrentDictionary` + `TryGetValue` yerine `IMemoryCache` kullan. Okuma/yazma icin `GetOrCreateAsync` (veya `GetOrCreate`) kullan, `TryGetValue`/`GetValueOrDefault` ile el ile kontrol etme.
+
+Ornek:
+
+```csharp
+// Kacin: dictionary + TryGetValue
+if (_cache.TryGetValue(key, out var v) && Equals(v, newValue)) return;
+_cache[key] = newValue;
+
+// Tercih: IMemoryCache + GetOrCreateAsync
+var lastValue = await memoryCache.GetOrCreateAsync(cacheKey, _ => Task.FromResult(default(T)));
+if (EqualityComparer<T>.Default.Equals(lastValue, newValue)) return;
+memoryCache.Set(cacheKey, newValue);
+```
+
+Temizlik gerekiyorsa cache key'lerini ayri bir set/dictionary ile takip et; Clear veya Remove islemlerinde bu key'leri `memoryCache.Remove` ile temizle.

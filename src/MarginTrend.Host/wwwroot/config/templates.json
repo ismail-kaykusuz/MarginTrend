@@ -1,0 +1,160 @@
+{
+  "testPostExecute": [
+    {
+      "id": "return-output-json",
+      "label": "Ciktiyi JSON olarak don",
+      "text": "return { success: true, result: output, contentType: 'application/json' };"
+    },
+    {
+      "id": "return-data-field",
+      "label": "Data alanindan ornek",
+      "text": "return { success: true, result: JSON.stringify(data), contentType: 'application/json' };"
+    },
+    {
+      "id": "data-pretty-json",
+      "label": "Data pretty JSON (okunakli)",
+      "text": "return { success: true, result: JSON.stringify(data, null, 2), contentType: 'application/json' };"
+    },
+    {
+      "id": "db-has-rows-success",
+      "label": "DB: en az bir satir varsa success",
+      "text": "return { success: data != null && data.length > 0, result: output };"
+    },
+    {
+      "id": "db-result-html-table",
+      "label": "DB sonucunu HTML tablo",
+      "text": "var table = data.map(x => '<tr><td>' + x.CREATED_ON + '</td><td>' + x.CONTENT + '</td><td>' + x.RESPONSE + '</td></tr>');\nreturn { success: true, result: '<table border=\"1\">' + table.join('') + '</table>', contentType: 'text/html' };"
+    },
+    {
+      "id": "data-toTable-html",
+      "label": "Data -> HTML tablo (toTable)",
+      "text": "return { success: true, result: toTable(data), contentType: 'application/html' };"
+    },
+    {
+      "id": "data-dxdatagrid-table",
+      "label": "Data -> DxDataGrid (contentType: table)",
+      "text": "return { success: true, result: data, contentType: 'table' };"
+    },
+    {
+      "id": "db-result-text-otp-keys",
+      "label": "DB sonucunu yazi (KEY/VALUE ornek)",
+      "text": "var verifiedSuccessSeconds = data.find(x => x.KEY == 'last_otp__verified_success');\nvar verifiedWaitingSeconds = data.find(x => x.KEY == 'last_otp__verified_waiting');\n\nreturn {\n  success: (verifiedSuccessSeconds?.VALUE ?? 9999999) < 200,\n  result: (verifiedSuccessSeconds?.VALUE ?? '-') + ' saniye once Sms Otp gitmis, ' + (verifiedWaitingSeconds?.VALUE ?? '-') + ' saniyedir OTP verify bekliyor'\n};"
+    },
+    {
+      "id": "test-secs-under-threshold",
+      "label": "Ilk satir SECS < 400 ile success",
+      "text": "return { success: data[0].SECS < 400, result: output };"
+    },
+    {
+      "id": "rest-output-includes-ok",
+      "label": "REST: output icinde OK (buyuk harf)",
+      "text": "return { success: String(output).indexOf('OK') >= 0, result: output };"
+    }
+  ],
+  "metricCollectorParser": [
+    {
+      "id": "single-value",
+      "label": "Tek sayi tek metrik",
+      "text": "var v = Number(output);\nreturn [{ metricName: 'value', metricValue: v }];"
+    },
+    {
+      "id": "json-array",
+      "label": "JSON dizisi (metricName/metricValue)",
+      "text": "var rows = JSONX.parse(output);\nreturn rows;"
+    },
+    {
+      "id": "output-json-flat-numbers",
+      "label": "Output JSON: duz obje (sayisal alanlar metrik)",
+      "text": "return JSONX.parse(output);"
+    },
+    {
+      "id": "data-row-count-metric",
+      "label": "data satir sayisi -> row_count metrigi",
+      "text": "return { row_count: data.length };"
+    },
+    {
+      "id": "watchdog-dcs-age-seconds",
+      "label": "Watchdog DCS: son basari yasi (data sonuna ekle)",
+      "text": "var now = Math.floor(Date.now() / 1000);\n\ndata.last_watchdog_dcs_seconds = data.watchdog_dcs_last_success_timestamp\n  ? Math.ceil(now - data.watchdog_dcs_last_success_timestamp)\n  : 0;\n\ndata.last_watchdog_dcs_sms_provider_seconds = data.watchdog_dcs_sms_provider_last_success_timestamp\n  ? Math.ceil(now - data.watchdog_dcs_sms_provider_last_success_timestamp)\n  : 0;\n\nreturn data;"
+    },
+    {
+      "id": "db-first-row-columns-to-metrics",
+      "label": "DB ilk satir: kolonlari metricName/metricValue listesi",
+      "text": "return Object.entries(data[0]).map(([key, value]) => ({ metricName: key, metricValue: value }));"
+    }
+  ],
+  "widgetParser": [
+    {
+      "id": "two-decimals",
+      "label": "2 ondalik (sayi)",
+      "text": "return value == null ? '' : Number(value).toFixed(2);"
+    },
+    {
+      "id": "three-decimals",
+      "label": "3 ondalik",
+      "text": "return value == null ? '' : Number(value).toFixed(3);"
+    },
+    {
+      "id": "pass-through",
+      "label": "Degistirmeden gecir",
+      "text": "return value;"
+    },
+    {
+      "id": "empty-as-dash",
+      "label": "Bos / null ise tire",
+      "text": "return value == null || value === '' || (typeof value === 'number' && value !== value) ? '-' : String(value);"
+    },
+    {
+      "id": "percent-from-ratio",
+      "label": "Oran -> yuzde (0.15 -> 15.0%)",
+      "text": "return value == null || value !== value ? '' : (Number(value) * 100).toFixed(1) + '%';"
+    },
+    {
+      "id": "locale-tr-number",
+      "label": "Sayiyi tr-TR formatla",
+      "text": "return value == null || value !== value ? '' : Number(value).toLocaleString('tr-TR', { maximumFractionDigits: 2 });"
+    },
+    {
+      "id": "unix-utc-hhmmss-fromnow",
+      "label": "Unix zaman: UTC saat + fromNow (-3s)",
+      "text": "moment.unix(value).utc().format('HH:mm:ss') + ' (' + moment.unix(value).utc().subtract(3, 'hour').fromNow() + ')'"
+    },
+    {
+      "id": "unix-local-datetime",
+      "label": "Unix saniye -> yerel DD.MM.YYYY HH:mm:ss",
+      "text": "return moment.unix(value).format('DD.MM.YYYY HH:mm:ss');"
+    },
+    {
+      "id": "boolean-evet-hayir",
+      "label": "Boolean / sayi truthy -> Evet / Hayir",
+      "text": "return value ? 'Evet' : 'Hayir';"
+    }
+  ],
+  "widgetNumberFormat": [
+    {
+      "id": "two-decimals",
+      "label": "Iki ondalik (#.##)",
+      "text": "#.##"
+    },
+    {
+      "id": "three-decimals",
+      "label": "Uc ondalik (#.###)",
+      "text": "#.###"
+    },
+    {
+      "id": "four-decimals",
+      "label": "Dort ondalik (#.####)",
+      "text": "#.####"
+    },
+    {
+      "id": "integer",
+      "label": "Tam sayi (#)",
+      "text": "#"
+    },
+    {
+      "id": "thousands",
+      "label": "Binlik ayracli",
+      "text": "#,##0.##"
+    }
+  ]
+}

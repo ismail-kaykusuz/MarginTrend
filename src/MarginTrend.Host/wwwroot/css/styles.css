@@ -1,0 +1,133 @@
+/* CSS Variables */
+:root {
+  --background-color: #f8fafc;
+  --content-background: #ffffff;
+  --primary-color: #6366f1;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  --hover-color: #f8fafc;
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+}
+
+/* Global styles */
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    background: var(--background-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--dx-color-main-bg);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--dx-color-border);
+    border-radius: 6px;
+    border: 0px solid var(--dx-color-main-bg);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--dx-color-separator);
+}
+
+*::-webkit-scrollbar-corner {
+    background: var(--dx-color-main-bg);
+}
+
+
+
+
+
+/* Utility classes */
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+/* App main content styles */
+.app-main-content {
+    padding: 48px;
+    background: var(--background-color);
+}
+
+.app-page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.app-main-content.fullwidth {
+    padding: 0;
+}
+
+.app-page-container.fullwidth {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.app-result-placeholder {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.sn-ellipsis-button {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    padding: 2px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.sn-ellipsis-button:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Utility classes */
+.mb-4 {
+    margin-bottom: 16px;
+}
+
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.hidden {
+    display: none !important;
+}
+
+body, #app, .dx-viewport {
+    background: var(--background-color);
+    color: var(--text-primary);
+}
+

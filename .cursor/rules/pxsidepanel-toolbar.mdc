@@ -1,0 +1,34 @@
+---
+description: PxSidePanel kullanirken toolbar butonlari DxToolbarItem, icerik #content slot'unda
+globs: **/*.vue
+alwaysApply: false
+---
+
+# PxSidePanel kullanimi
+
+PxSidePanel (DevExtreme Popup tabanli yan panel) kullanirken:
+
+- **Alt toolbar butonlari:** Ekle, Kaydet vb. butonlar `DxToolbarItem` ile yazilacak: `toolbar="bottom"`, buton icin `widget="dxButton"` ve icerik `#content` slot'unda.
+- **Panel icerigi:** Ana icerik her zaman `#content` slot'unda verilecek (default degil).
+
+Ornek:
+
+```vue
+<PxSidePanel v-model:visible="panelVisible"
+            :title="`Baslik - ${nodeLabel ?? ''}`"
+            :width="520"
+            :show-close-button="true">
+  <DxToolbarItem widget="dxButton"
+                 toolbar="bottom"
+                 location="after">
+    <template #content>
+      <DxButton text="Kaydet" type="default" width="100%" @click="onSave" />
+    </template>
+  </DxToolbarItem>
+  <template #content>
+    <div class="panel-body">...</div>
+  </template>
+</PxSidePanel>
+```
+
+Butonu dogrudan panel div'i icinde (ornegin `.panel-toolbar` + DxButton) yazma; DxToolbarItem kullan.

@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "UI / BE",
+    "Projects": [
+      {
+        "Path": "src\\MarginTrend.Host\\MarginTrend.Host.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "src\\MarginTrend.UI\\margintrend.ui.client\\margintrend.ui.client.esproj",
+        "Action": "StartWithoutDebugging"
+      }
+    ]
+  }
+]
